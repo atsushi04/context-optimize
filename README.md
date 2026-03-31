@@ -1,6 +1,6 @@
 # context-optimize
 
-Claude Code のセッション開始時に消費されるトークンを、対話形式で最適化するスキルです。
+Claude Code のセッション開始時に消費されるトークンを、対話形式で最適化するプラグインです。
 
 一方的に削除するのではなく、**可視化 → 提案 → 判断 → 実施** の4ステップで安全に最適化します。
 
@@ -16,9 +16,9 @@ Claude Code のセッション開始時に消費されるトークンを、対�
 ## デモ
 
 ```
-あつし: context整理して
+あなた: context整理して
 
-クロ: /context の結果を確認するね！
+Claude: /context の結果を確認するね！
 
 📊 現在のコンテキスト使用状況
 ---
@@ -46,44 +46,32 @@ System tools:   3,200 tokens（操作不可）
 
 ---
 
-## 必要なもの
-
-- [Claude Code](https://claude.ai/code) がインストール済みであること
-- [Superpowers プラグイン](https://github.com/anthropics/claude-code-superpowers) がインストール済みであること（`Skill` ツールを使用するため）
-
----
-
 ## インストール
 
-### 方法 1：グローバルにインストール（推奨）
-
-どのプロジェクトからでも使えるようになります。
+### 方法 1：Plugin としてインストール（推奨）
 
 ```bash
-# スキルディレクトリを作成してファイルを配置
-mkdir -p ~/.claude/skills/context-optimize
-curl -o ~/.claude/skills/context-optimize/SKILL.md \
-  https://raw.githubusercontent.com/atsushi04/context-optimize/main/SKILL.md
-```
-
-### 方法 2：リポジトリをクローン
-
-```bash
-git clone https://github.com/atsushi04/context-optimize.git
-mkdir -p ~/.claude/skills/context-optimize
-cp context-optimize/SKILL.md ~/.claude/skills/context-optimize/SKILL.md
-```
-
-### 方法 3：プロジェクトローカルにインストール
-
-特定のプロジェクトだけで使いたい場合：
-
-```bash
-mkdir -p .claude/skills/context-optimize
-cp /path/to/SKILL.md .claude/skills/context-optimize/SKILL.md
+claude plugin install https://github.com/atsushi04/context-optimize
 ```
 
 インストール後、Claude Code を再起動してください。
+
+### 方法 2：スキルファイルを直接配置
+
+グローバルにインストールする場合：
+
+```bash
+mkdir -p ~/.claude/skills/context-optimize
+curl -o ~/.claude/skills/context-optimize/SKILL.md \
+  https://raw.githubusercontent.com/atsushi04/context-optimize/main/skills/context-optimize/SKILL.md
+```
+
+### 方法 3：リポジトリをクローン
+
+```bash
+git clone https://github.com/atsushi04/context-optimize.git
+claude plugin install ./context-optimize
+```
 
 ---
 
@@ -148,9 +136,18 @@ Step 4: 最適化実施
 
 ---
 
-## 解説記事
+## プラグイン構成
 
-> 準備中：Qiita で Claude Code のコンテキスト最適化について詳しく解説予定です。
+```
+context-optimize/
+├── .claude-plugin/
+│   └── plugin.json      # プラグインマニフェスト
+├── skills/
+│   └── context-optimize/
+│       └── SKILL.md     # スキル定義
+├── README.md
+└── LICENSE
+```
 
 ---
 

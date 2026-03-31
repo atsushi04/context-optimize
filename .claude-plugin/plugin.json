@@ -1,0 +1,13 @@
+{
+  "name": "context-optimize",
+  "version": "0.1.0",
+  "description": "Claude Code のセッション開始時に消費されるトークンを、対話形式で安全に最適化するプラグイン。可視化→提案→判断→実施の4ステップで進める。",
+  "author": {
+    "name": "atsushi04",
+    "url": "https://github.com/atsushi04"
+  },
+  "homepage": "https://github.com/atsushi04/context-optimize",
+  "repository": "https://github.com/atsushi04/context-optimize",
+  "license": "MIT",
+  "keywords": ["context", "token", "optimize", "plugin", "claude-code"]
+}
