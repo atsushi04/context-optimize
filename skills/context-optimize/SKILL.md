@@ -1,6 +1,6 @@
 ---
 name: context-optimize
-description: Use when the user wants to reduce session start token usage, clean up unused plugins or skills, optimize context window, or asks about what's consuming context. Triggers on phrases like "context整理して", "トークン最適化して", "使っていないプラグイン削除して", "contextを削りたい", "コンテキスト最適化", "context optimize".
+description: Use when user wants to optimize Claude Code context window or clean up unused plugins/skills. Triggers on: "context整理して", "トークン最適化して", "使っていないプラグイン削除して", "contextを削りたい", "コンテキスト最適化", "context optimize".
 ---
 
 # Context Optimize
