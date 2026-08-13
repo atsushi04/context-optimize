@@ -1,6 +1,6 @@
 {
   "name": "context-optimize",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Claude Code のセッション開始時に消費されるトークンを、対話形式で安全に最適化するプラグイン。可視化→提案→判断→実施の4ステップで進める。",
   "author": {
     "name": "atsushi04",

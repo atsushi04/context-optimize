@@ -1,0 +1,19 @@
+{
+  "name": "context-optimize",
+  "owner": {
+    "name": "atsushi04",
+    "url": "https://github.com/atsushi04"
+  },
+  "metadata": {
+    "description": "Claude Code のセッション開始トークンを対話形式で最適化するプラグインのマーケットプレイス",
+    "version": "0.2.0"
+  },
+  "plugins": [
+    {
+      "name": "context-optimize",
+      "source": "./",
+      "description": "可視化→提案→判断→実施の4ステップで、Claude Codeのコンテキスト消費を安全に最適化するプラグイン",
+      "category": "productivity"
+    }
+  ]
+}

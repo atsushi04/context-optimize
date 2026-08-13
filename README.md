@@ -48,17 +48,107 @@ System tools:   3,200 tokens（操作不可）
 
 ## インストール
 
-### 方法 1：Plugin としてインストール（推奨）
+### これは何のツール？（最初に）
 
-```bash
-claude plugin install https://github.com/atsushi04/context-optimize
+context-optimizeは **Claude Code** というツール専用のプラグインです。ブラウザやスマホアプリで使う普通のClaude（claude.aiのチャット画面）とは別物なので、まずここを間違えないようにしてください。
+
+- ❌ claude.ai のチャット画面 → context-optimizeは**使えません**
+- ✅ Claude Code（ターミナルアプリ・デスクトップアプリ・VS Code拡張・JetBrains拡張・Web版のどれでもOK）→ 使えます
+
+「自分が使ってるのはどっち？」がわからない場合は、下の「Claude Codeをまだ使ったことがない方」から順番に進めてください。
+
+### すでにClaude Codeを使っている方（最短ルート）
+
+Claude Codeのセッション内（`>` の入力欄がある対話画面）で、以下の2行を1行ずつ入力してEnterを押すだけです。**ターミナルに直接打つのではなく、`claude` で開いた対話画面に入力してください。**
+
+```
+/plugin marketplace add atsushi04/context-optimize
+/plugin install context-optimize@context-optimize
 ```
 
-インストール後、Claude Code を再起動してください。
+インストール後に `Run /reload-plugins to activate.` と表示されたら `/reload-plugins` を実行してください。あとは「context整理して」と話しかけるだけです。
 
-### 方法 2：スキルファイルを直接配置
+### Claude Codeをまだ使ったことがない方向け・詳しい手順
 
-グローバルにインストールする場合：
+**Step 0. 契約プランを確認する**
+
+Claude Codeを使うには、Claude Pro / Max / Team / Enterprise のいずれかの契約、またはAnthropic ConsoleのAPIキーが必要です。無料プランでは使えません。
+
+**Step 1. ターミナルを開く**
+
+- Mac: 「ターミナル」または「Terminal」アプリを開く（Launchpadやスポットライト検索`⌘+Space`で「ターミナル」と検索）
+- Windows: 「PowerShell」を開く（スタートメニューで「PowerShell」と検索）
+
+「ターミナル？何それ」という場合は、Mac・Windowsどちらも標準搭載されている黒い（または白い）文字だけの画面のアプリです。ここにコマンドを1行ずつ入力していきます。
+
+**Step 2. Claude Code本体をインストールする**
+
+開いたターミナルに、以下のどれか1つをコピペしてEnterを押してください（Macなら1つ目、Windowsなら2つ目がおすすめ）。
+
+```bash
+# Mac / Linux
+curl -fsSL https://claude.ai/install.sh | bash
+```
+
+```powershell
+# Windows（PowerShell）
+irm https://claude.ai/install.ps1 | iex
+```
+
+Node.jsが既に入っている環境なら、npm経由でも入れられます:
+
+```bash
+npm install -g @anthropic-ai/claude-code
+```
+
+インストールが終わったら、同じターミナルで以下を打って確認してください。バージョン番号が表示されればOKです。
+
+```bash
+claude --version
+```
+
+うまくいかない場合は、[公式インストールガイド](https://docs.anthropic.com/en/docs/claude-code/quickstart)を確認してください。
+
+**Step 3. Claude Codeを起動する**
+
+context-optimizeは、普段使っているどのプロジェクトのディレクトリでもそのまま使えます。新しいワークスペースを作る必要はありません。
+
+```bash
+cd ~/your-project
+claude
+```
+
+初回はログインを求められるので、画面の指示に従ってブラウザでログインしてください。ログインが終わると、ターミナルの中に対話画面（Claude Codeのセッション）が開きます。**これ以降のコマンドは、このターミナルではなく、この対話画面の中に入力します。**
+
+> 💡 デスクトップアプリ / VS Code拡張 / JetBrains拡張 / Web版を使う場合も、Claude Codeのセッションが開いたら操作は同じです。以降の手順の「対話画面に入力する」を、そのまま自分が使っている画面に読み替えてください。
+
+**Step 4. context-optimizeをインストールする**
+
+開いた対話画面（プロンプトに `>` のような入力欄がある画面）に、以下を1行ずつ入力してEnterを押してください。
+
+```
+/plugin marketplace add atsushi04/context-optimize
+```
+
+完了したら、続けて：
+
+```
+/plugin install context-optimize@context-optimize
+```
+
+`Run /reload-plugins to activate.` と表示された場合は `/reload-plugins` を実行してください。
+
+**Step 5. 使ってみる**
+
+同じ対話画面で:
+
+```
+context整理して
+```
+
+### 他のインストール方法（プラグインシステムを使わない場合）
+
+チームで共有せず、自分のグローバル設定にだけ軽く置きたい場合はこちら。
 
 ```bash
 mkdir -p ~/.claude/skills/context-optimize
@@ -66,12 +156,25 @@ curl -o ~/.claude/skills/context-optimize/SKILL.md \
   https://raw.githubusercontent.com/atsushi04/context-optimize/main/skills/context-optimize/SKILL.md
 ```
 
-### 方法 3：リポジトリをクローン
+Claude Codeを再起動すれば、通常のスキルとして認識されます（プラグインのマーケットプレイス登録は不要です）。
+
+リポジトリをまるごと手元に置いておきたい場合は、cloneしてローカルパスをマーケットプレイスとして追加することもできます（対話画面内で実行）。
 
 ```bash
 git clone https://github.com/atsushi04/context-optimize.git
-claude plugin install ./context-optimize
 ```
+
+```
+/plugin marketplace add ./context-optimize
+/plugin install context-optimize@context-optimize
+```
+
+### つまずきやすいポイント
+
+- **`claude: command not found` と出る** → Step 2のインストールが完了していないか、ターミナルを再起動していない可能性があります。ターミナルを一度閉じて開き直してから`claude --version`を試してください
+- **`/plugin`と打ってもコマンドとして認識されない** → ターミナルに直接打っていませんか？ `claude`と打ってセッションを開始した**後**の対話画面に入力してください
+- **claude.aiのチャット画面で試している** → context-optimizeはそこでは動きません。上記のClaude Codeを別途インストールしてください
+- **`/context` コマンド自体が使えない** → お使いのClaude Codeのバージョンが古い可能性があります。`claude --version`で確認し、`npm install -g @anthropic-ai/claude-code@latest` 等で更新してください
 
 ---
 
@@ -131,7 +234,7 @@ Step 4: 最適化実施
 ## 注意事項
 
 - プラグイン削除後は **Claude Code の再起動が必要**（同セッション内では反映されない）
-- 削除したプラグインは `claude plugin install` で再インストールして復元できます
+- 削除したプラグインは `claude plugin install <plugin-name>@<marketplace-name>`（または `/plugin install`）で再インストールして復元できます
 - CLAUDE.md の変更は git で管理されているため、削除しても git 履歴から復元可能です
 
 ---
@@ -141,10 +244,11 @@ Step 4: 最適化実施
 ```
 context-optimize/
 ├── .claude-plugin/
-│   └── plugin.json      # プラグインマニフェスト
+│   ├── plugin.json           # プラグインマニフェスト
+│   └── marketplace.json      # マーケットプレイス定義
 ├── skills/
 │   └── context-optimize/
-│       └── SKILL.md     # スキル定義
+│       └── SKILL.md          # スキル定義
 ├── README.md
 └── LICENSE
 ```
